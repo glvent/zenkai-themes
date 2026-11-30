@@ -9,7 +9,7 @@ import clayTheme from "../themes/zenkai-clay.json";
 import graphiteTheme from "../themes/zenkai-graphite.json";
 import nautilusTheme from "../themes/zenkai-nautilus.json";
 import paperTheme from "../themes/zenkai-paper.json";
-import { commentGray } from "../../../src/palettes/color";
+import { commentGray, keywordColor } from "../../../src/palettes/color";
 import classicVariant from "../../../src/palettes/variants/classic";
 import espressoVariant from "../../../src/palettes/variants/espresso";
 import clayVariant from "../../../src/palettes/variants/clay";
@@ -50,7 +50,7 @@ test("tokenColors share scopes and remap colors through each variant palette", (
 
     assert.deepEqual(scopes, graphiteRules.map((rule) => rule.scope), `${themeName} token scopes diverged`);
     assert.equal(foregroundOf("string"), palette.accent, `${themeName} string color mismatch`);
-    assert.equal(foregroundOf("keyword"), palette.error, `${themeName} keyword color mismatch`);
+    assert.equal(foregroundOf("keyword"), keywordColor(palette), `${themeName} keyword color mismatch`);
     assert.equal(foregroundOf("constant.numeric"), palette.purple, `${themeName} number color mismatch`);
     assert.equal(
       theme.tokenColors[0]?.settings.foreground,

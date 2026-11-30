@@ -24,7 +24,7 @@
         "border.transparent": "#00000000",
         "border.variant": "#e9e7e1",
         "elevated_surface.background": "#f3f1ecf9",
-        "surface.background": "#edebe6",
+        "surface.background": "#f1efea",
         "element.background": "#e9e7e1",
         "element.hover": "#d0cec7",
         "element.active": "#cbc9c2",
@@ -50,15 +50,15 @@
         "title_bar.background": "#f1efea",
         "title_bar.inactive_background": "#f1efea",
         "toolbar.background": "#e9e7e1",
-        "tab_bar.background": "#edebe6",
-        "tab.inactive_background": "#edebe6",
+        "tab_bar.background": "#e9e7e1",
+        "tab.inactive_background": "#e9e7e1",
         "tab.active_background": "#e9e7e1",
         "search.match_background": "#2b2a2726",
-        "panel.background": "#efede8",
+        "panel.background": "#f1efea",
         "panel.focused_border": "#aba8a0",
-        "panel.indent_guide": "#b1aea6",
-        "panel.indent_guide_active": "#85827a",
-        "panel.indent_guide_hover": "#65625b",
+        "panel.indent_guide": "#d6d4ce",
+        "panel.indent_guide_active": "#bcbab3",
+        "panel.indent_guide_hover": "#85827a",
         "pane.focused_border": "#aba8a0",
         "pane_group.border": "#e5e3dd",
         "scrollbar.thumb.background": "#46443f26",
@@ -80,8 +80,8 @@
         "editor.document_highlight.bracket_background": "#2b2a2719",
         "editor.document_highlight.read_background": "#2b2a2726",
         "editor.document_highlight.write_background": "#2b2a2726",
-        "editor.indent_guide": "#b1aea6",
-        "editor.indent_guide_active": "#85827a",
+        "editor.indent_guide": "#d6d4ce",
+        "editor.indent_guide_active": "#bcbab3",
         "link_text.hover": "#23707b",
         "terminal.background": "#e9e7e1",
         "terminal.foreground": "#2b2a27",
@@ -225,8 +225,7 @@
             "color": "#6657b6"
           },
           "keyword": {
-            "color": "#b03c5e",
-            "font_style": "italic"
+            "color": "#95445b"
           },
           "label": {
             "color": "#6657b6"
@@ -244,7 +243,7 @@
             "color": "#6657b6"
           },
           "operator": {
-            "color": "#b03c5e"
+            "color": "#95445b"
           },
           "preproc": {
             "color": "#23707b"
@@ -271,7 +270,7 @@
             "color": "#b03c5e"
           },
           "punctuation.special": {
-            "color": "#b03c5e"
+            "color": "#95445b"
           },
           "selector": {
             "color": "#2b743f"
@@ -296,7 +295,7 @@
             "color": "#a15018"
           },
           "tag": {
-            "color": "#b03c5e"
+            "color": "#95445b"
           },
           "text.literal": {
             "color": "#a15018"

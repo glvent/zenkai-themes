@@ -6,8 +6,8 @@
     "activityBar.activeBackground": "#00000000",
     "activityBar.activeBorder": "#00000000",
     "activityBar.activeFocusBorder": "#00000000",
-    "activityBar.background": "#1b1b1b",
-    "activityBar.border": "#272727",
+    "activityBar.background": "#191919",
+    "activityBar.border": "#2e2e2e",
     "activityBar.dropBorder": "#6a9bcc",
     "activityBar.foreground": "#c3c2b7",
     "activityBar.inactiveForeground": "#454545",
@@ -15,7 +15,7 @@
     "activityBarBadge.foreground": "#202020",
     "activityBarTop.activeBackground": "#00000000",
     "activityBarTop.activeBorder": "#00000000",
-    "activityBarTop.background": "#1f1f1f",
+    "activityBarTop.background": "#191919",
     "activityBarTop.dropBorder": "#6a9bcc",
     "activityBarTop.foreground": "#c3c2b7",
     "activityBarTop.inactiveForeground": "#454545",
@@ -40,7 +40,7 @@
     "agentsNewSessionButton.border": "#454545",
     "agentsNewSessionButton.foreground": "#c3c2b7",
     "agentsNewSessionButton.hoverBackground": "#f0efec0c",
-    "agentsPanel.background": "#1d1d1d",
+    "agentsPanel.background": "#191919",
     "agentsPanel.border": "#2e2e2e",
     "agentsPanel.foreground": "#c3c2b7",
     "agentsUnreadBadge.background": "#fc618d",
@@ -283,13 +283,13 @@
     "editorHoverWidget.foreground": "#c3c2b7",
     "editorHoverWidget.highlightForeground": "#f0efec",
     "editorHoverWidget.statusBarBackground": "#1b1b1b",
-    "editorIndentGuide.activeBackground": "#525252",
-    "editorIndentGuide.activeBackground1": "#525252",
-    "editorIndentGuide.activeBackground2": "#525252",
-    "editorIndentGuide.activeBackground3": "#525252",
-    "editorIndentGuide.activeBackground4": "#525252",
-    "editorIndentGuide.activeBackground5": "#525252",
-    "editorIndentGuide.activeBackground6": "#525252",
+    "editorIndentGuide.activeBackground": "#424242",
+    "editorIndentGuide.activeBackground1": "#424242",
+    "editorIndentGuide.activeBackground2": "#424242",
+    "editorIndentGuide.activeBackground3": "#424242",
+    "editorIndentGuide.activeBackground4": "#424242",
+    "editorIndentGuide.activeBackground5": "#424242",
+    "editorIndentGuide.activeBackground6": "#424242",
     "editorIndentGuide.background": "#323232",
     "editorIndentGuide.background1": "#323232",
     "editorIndentGuide.background2": "#323232",
@@ -588,13 +588,13 @@
     "outputView.background": "#2c2c2c",
     "outputViewStickyScroll.background": "#2c2c2c",
     "panel.background": "#2c2c2c",
-    "panel.border": "#383838",
+    "panel.border": "#2e2e2e",
     "panel.dropBorder": "#6a9bcc",
     "panelInput.border": "#454545",
-    "panelSection.border": "#383838",
+    "panelSection.border": "#2e2e2e",
     "panelSection.dropBackground": "#1f1f1fbf",
     "panelSectionHeader.background": "#2c2c2c",
-    "panelSectionHeader.border": "#383838",
+    "panelSectionHeader.border": "#2e2e2e",
     "panelSectionHeader.foreground": "#c3c2b7",
     "panelStickyScroll.background": "#2c2c2c",
     "panelStickyScroll.border": "#454545",
@@ -690,32 +690,32 @@
     "settings.textInputBackground": "#2c2c2c",
     "settings.textInputBorder": "#454545",
     "settings.textInputForeground": "#f0efec",
-    "sideBar.background": "#1d1d1d",
-    "sideBar.border": "#343434",
-    "sideBar.dropBackground": "#1d1d1dbf",
+    "sideBar.background": "#191919",
+    "sideBar.border": "#2e2e2e",
+    "sideBar.dropBackground": "#191919bf",
     "sideBar.foreground": "#a5a49a",
     "sideBarActivityBarTop.border": "#00000000",
-    "sideBarSectionHeader.background": "#1d1d1d",
-    "sideBarSectionHeader.border": "#343434",
+    "sideBarSectionHeader.background": "#191919",
+    "sideBarSectionHeader.border": "#2e2e2e",
     "sideBarSectionHeader.foreground": "#6d6b67",
-    "sideBarStickyScroll.background": "#1f1f1f",
+    "sideBarStickyScroll.background": "#191919",
     "sideBarStickyScroll.border": "#2c2c2c",
-    "sideBarStickyScroll.shadow": "#1f1f1f",
-    "sideBarTitle.background": "#1d1d1d",
+    "sideBarStickyScroll.shadow": "#191919",
+    "sideBarTitle.background": "#191919",
     "sideBarTitle.border": "#00000000",
     "sideBarTitle.foreground": "#454545",
     "sideBySideEditor.horizontalBorder": "#2e2e2e",
     "sideBySideEditor.verticalBorder": "#2e2e2e",
     "simpleFindWidget.sashBorder": "#ff0000",
     "statusBar.background": "#191919",
-    "statusBar.border": "#343434",
+    "statusBar.border": "#2e2e2e",
     "statusBar.debuggingBackground": "#6d6b67",
     "statusBar.debuggingBorder": "#2e2e2e",
     "statusBar.debuggingForeground": "#f0efec",
     "statusBar.focusBorder": "#2c2c2c",
     "statusBar.foreground": "#7b7974",
     "statusBar.noFolderBackground": "#191919",
-    "statusBar.noFolderBorder": "#343434",
+    "statusBar.noFolderBorder": "#2e2e2e",
     "statusBar.noFolderForeground": "#6d6b67",
     "statusBarItem.activeBackground": "#202020",
     "statusBarItem.compactHoverBackground": "#f0efec19",
@@ -820,7 +820,7 @@
     "terminal.ansiWhite": "#f0efec",
     "terminal.ansiYellow": "#6a9bcc",
     "terminal.background": "#2c2c2c",
-    "terminal.border": "#383838",
+    "terminal.border": "#2e2e2e",
     "terminal.dropBackground": "#1f1f1fbf",
     "terminal.findMatchBackground": "#f0efec26",
     "terminal.findMatchBorder": "#6a9bcc",
@@ -842,7 +842,7 @@
     "terminalOverviewRuler.cursorForeground": "#f0efec",
     "terminalOverviewRuler.findMatchForeground": "#f0efec26",
     "terminalStickyScroll.background": "#2c2c2c",
-    "terminalStickyScroll.border": "#383838",
+    "terminalStickyScroll.border": "#2e2e2e",
     "terminalStickyScrollHover.background": "#f0efec0c",
     "terminalSymbolIcon.aliasForeground": "#5ad4e6",
     "terminalSymbolIcon.argumentForeground": "#c3c2b7",
@@ -908,14 +908,14 @@
     "textSeparator.foreground": "#6d6b67",
     "titleBar.activeBackground": "#191919",
     "titleBar.activeForeground": "#898781",
-    "titleBar.border": "#343434",
+    "titleBar.border": "#2e2e2e",
     "titleBar.inactiveBackground": "#191919",
     "titleBar.inactiveForeground": "#454545",
     "toolbar.activeBackground": "#454545",
     "toolbar.hoverBackground": "#383838",
     "toolbar.hoverOutline": "#00000000",
     "tree.inactiveIndentGuidesStroke": "#323232",
-    "tree.indentGuidesStroke": "#525252",
+    "tree.indentGuidesStroke": "#424242",
     "tree.tableColumnsBorder": "#2e2e2e",
     "tree.tableOddRowsBackground": "#f0efec0c",
     "walkThrough.embeddedEditorBackground": "#1f1f1f",
@@ -1196,7 +1196,7 @@
         "source.vue support.class.component"
       ],
       "settings": {
-        "foreground": "#fc618d"
+        "foreground": "#d96d8c"
       }
     },
     {
@@ -1208,7 +1208,7 @@
     {
       "scope": "entity.name.function.operator",
       "settings": {
-        "foreground": "#fc618d"
+        "foreground": "#d96d8c"
       }
     },
     {
@@ -1314,7 +1314,7 @@
     {
       "scope": "entity.name.lifetime.rust",
       "settings": {
-        "foreground": "#fc618d"
+        "foreground": "#d96d8c"
       }
     },
     {
@@ -1334,19 +1334,19 @@
     {
       "scope": "keyword",
       "settings": {
-        "foreground": "#fc618d"
+        "foreground": "#d96d8c"
       }
     },
     {
       "scope": "keyword.control",
       "settings": {
-        "foreground": "#fc618d"
+        "foreground": "#d96d8c"
       }
     },
     {
       "scope": "keyword.control.directive",
       "settings": {
-        "foreground": "#fc618d"
+        "foreground": "#d96d8c"
       }
     },
     {
@@ -1356,7 +1356,7 @@
         "keyword.operator.new"
       ],
       "settings": {
-        "foreground": "#fc618d"
+        "foreground": "#d96d8c"
       }
     },
     {
@@ -1371,7 +1371,7 @@
         "keyword.other.template.end"
       ],
       "settings": {
-        "foreground": "#fc618d"
+        "foreground": "#d96d8c"
       }
     },
     {
@@ -1406,7 +1406,7 @@
         "keyword.operator.misc.rust"
       ],
       "settings": {
-        "foreground": "#fc618d"
+        "foreground": "#d96d8c"
       }
     },
     {
@@ -1416,7 +1416,7 @@
         "keyword.declaration.namespace.ruby"
       ],
       "settings": {
-        "foreground": "#fc618d"
+        "foreground": "#d96d8c"
       }
     },
     {
@@ -1579,7 +1579,7 @@
     {
       "scope": "source.yaml meta.mapping.key string",
       "settings": {
-        "foreground": "#fc618d"
+        "foreground": "#d96d8c"
       }
     },
     {
@@ -1713,7 +1713,7 @@
         "punctuation.definition.template-expression.end"
       ],
       "settings": {
-        "foreground": "#fc618d"
+        "foreground": "#d96d8c"
       }
     },
     {
@@ -1859,26 +1859,25 @@
     {
       "scope": "storage",
       "settings": {
-        "foreground": "#fc618d"
+        "foreground": "#d96d8c"
       }
     },
     {
       "scope": "storage.type",
       "settings": {
-        "foreground": "#5ad4e6",
-        "fontStyle": "italic"
+        "foreground": "#5ad4e6"
       }
     },
     {
       "scope": "storage.type.extends",
       "settings": {
-        "foreground": "#fc618d"
+        "foreground": "#d96d8c"
       }
     },
     {
       "scope": "storage.type.function.arrow",
       "settings": {
-        "foreground": "#fc618d"
+        "foreground": "#d96d8c"
       }
     },
     {
@@ -1887,8 +1886,7 @@
         "storage.type.modifier"
       ],
       "settings": {
-        "foreground": "#fc618d",
-        "fontStyle": "italic"
+        "foreground": "#d96d8c"
       }
     },
     {
@@ -1903,7 +1901,7 @@
         "storage.modifier.lifetime.rust"
       ],
       "settings": {
-        "foreground": "#fc618d"
+        "foreground": "#d96d8c"
       }
     },
     {
@@ -1931,7 +1929,7 @@
         "keyword.other.where.rust"
       ],
       "settings": {
-        "foreground": "#fc618d"
+        "foreground": "#d96d8c"
       }
     },
     {
@@ -1988,7 +1986,7 @@
         "string.regexp punctuation.definition.string.end"
       ],
       "settings": {
-        "foreground": "#fc618d"
+        "foreground": "#d96d8c"
       }
     },
     {

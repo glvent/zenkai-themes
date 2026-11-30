@@ -27,7 +27,7 @@ Because of step 2, every Graphite palette value must stay unique. Do not reuse a
 
 ## Palette roles
 
-Roles are listed from darkest to lightest within each group for dark variants. Backgrounds form a strict brightness ladder; keep that order in new variants.
+Roles are listed from darkest to lightest within each group for dark variants. Backgrounds form a strict brightness ladder; keep that order in new variants. Windows use only two of them: `chromeBg` for chrome and `editorBg` for editing. The rest are reserved for floating UI and controls.
 
 ### Light variants
 
@@ -44,12 +44,11 @@ Generators detect light palettes with `isLightPalette` in `src/palettes/color.ts
 
 | Role | Meaning | Graphite | Classic | Espresso | Nautilus | Clay | Paper |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `chromeBg` | Outermost window chrome: title bar, status bar, app background | `#1c1c1c` | `#1c1c1a` | `#1c1b1a` | `#1c1c1f` | `#191919` | `#f1efea` |
-| `overlayBg` | Floating UI: menus, dropdowns, hovers, quick input, notifications, activity bar; browser frame and tabs | `#202020` | `#201f1e` | `#201f1e` | `#202023` | `#1b1b1b` | `#efede8` |
+| `chromeBg` | All window chrome: title bar, status bar, app background, side bar, activity bar, Zed panels and surfaces | `#1c1c1c` | `#1c1c1a` | `#1c1b1a` | `#1c1c1f` | `#191919` | `#f1efea` |
+| `overlayBg` | Floating UI: menus, dropdowns, hovers, quick input, notifications; browser frame and tabs | `#202020` | `#201f1e` | `#201f1e` | `#202023` | `#1b1b1b` | `#efede8` |
 | `commandCenterBg` | Command center, status bar item hover | `#232323` | `#232220` | `#232120` | `#232427` | `#1c1c1c` | `#eeece7` |
-| `sidebarBg` | Side bar, tab bar strip, inactive tabs | `#242424` | `#242422` | `#242220` | `#242427` | `#1d1d1d` | `#edebe6` |
-| `raisedBg` | Sticky scroll, peek titles, drop targets, unchanged diff regions | `#252525` | `#252523` | `#252320` | `#262629` | `#1f1f1f` | `#ebe9e3` |
-| `editorBg` | Main editing surface, active tab, inputs, terminal (Zed), text on colored badges | `#282828` | `#282826` | `#282724` | `#292a2d` | `#202020` | `#e9e7e1` |
+| `raisedBg` | Peek titles, drop targets, unchanged diff regions | `#252525` | `#252523` | `#252320` | `#262629` | `#1f1f1f` | `#ebe9e3` |
+| `editorBg` | Main editing surface, tabs and tab bar, inputs, terminal (Zed), text on colored badges | `#282828` | `#282826` | `#282724` | `#292a2d` | `#202020` | `#e9e7e1` |
 | `surfaceBg` | Secondary surfaces: panel, buttons, badges, code blocks, peek editor, highlighted line, terminal (VS Code) | `#39383a` | `#393834` | `#393634` | `#393b3e` | `#2c2c2c` | `#dbd9d2` |
 | `interactionBg` | Hover/active fills, input borders, line numbers, rulers, whitespace, disabled text | `#555356` | `#555452` | `#555250` | `#55565a` | `#454545` | `#b1aea6` |
 
@@ -57,12 +56,11 @@ Generators detect light palettes with `isLightPalette` in `src/palettes/color.ts
 
 | Role | Meaning | Graphite | Classic | Espresso | Nautilus | Clay | Paper |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `activityBarBorder` | Activity bar edge only | `#2e2e2e` | `#2e2e2c` | `#2e2c2a` | `#2e2f32` | `#272727` | `#d4d2cc` |
-| `border` | Default border for widgets, groups, popups | `#323232` | `#323230` | `#32302e` | `#323336` | `#2e2e2e` | `#d0cec7` |
-| `indentGuideInactive` | Inactive indent guides | `#383838` | `#383836` | `#383634` | `#38393c` | `#323232` | `#d6d4ce` |
-| `chromeBorder` | Borders on chrome: side bar, status bar, title bar; Zed active/selected elements | `#3a3a3a` | `#3a3a38` | `#3a3836` | `#3a3b3e` | `#343434` | `#cbc9c2` |
-| `panelBorder` | Panel and terminal borders | `#434344` | `#434341` | `#43403e` | `#434447` | `#383838` | `#c5c3bb` |
-| `indentGuideActive` | Active indent guide, tree guides | `#5a5a5a` | `#5a5a58` | `#5a5856` | `#5a5b60` | `#525252` | `#a29f97` |
+| `border` | The one border gray: widgets, groups, popups, and the side bar, activity bar, status bar, title bar, panel, and terminal edges | `#323232` | `#323230` | `#32302e` | `#323336` | `#2e2e2e` | `#d0cec7` |
+| `indentGuideInactive` | Inactive indent guides (VS Code, Zed editor and panels) | `#383838` | `#383836` | `#383634` | `#38393c` | `#323232` | `#d6d4ce` |
+| `chromeBorder` | Zed active and selected element fills | `#3a3a3a` | `#3a3a38` | `#3a3836` | `#3a3b3e` | `#343434` | `#cbc9c2` |
+| `panelBorder` | VS Code toolbar hover fill | `#434344` | `#434341` | `#43403e` | `#434447` | `#383838` | `#c5c3bb` |
+| `indentGuideActive` | Active indent guide, tree guides | `#494949` | `#494947` | `#494745` | `#494a4e` | `#424242` | `#bcbab3` |
 
 ### Foregrounds
 
@@ -81,7 +79,7 @@ Generators detect light palettes with `isLightPalette` in `src/palettes/color.ts
 | Role | Meaning | Graphite | Classic | Espresso | Nautilus | Clay | Paper |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `accent` | Primary accent: active tab/panel text, list and quick-pick selection, find/focus highlights, light bulb, strings | `#f0a84a` | `#ddb860` | `#c89878` | `#5278a0` | `#6a9bcc` | `#8a5e10` |
-| `error` | Errors, deletions, badges, keywords, tags | `#fc618d` | `#fc618d` | `#fc618d` | `#fc618d` | `#fc618d` | `#b03c5e` |
+| `error` | Errors, deletions, badges, invalid code; base of `keywordColor` | `#fc618d` | `#fc618d` | `#fc618d` | `#fc618d` | `#fc618d` | `#b03c5e` |
 | `warning` | Warnings, conflicts, modified files, parameters | `#fd9353` | `#fd9353` | `#fd9353` | `#fd9353` | `#fd9353` | `#a15018` |
 | `success` | Success, additions, checkboxes and radios, test run actions, functions | `#7bd88f` | `#7bd88f` | `#7bd88f` | `#7bd88f` | `#7bd88f` | `#2b743f` |
 | `info` | Info, renamed files, links, types, classes, attributes | `#5ad4e6` | `#5ad4e6` | `#5ad4e6` | `#5ad4e6` | `#5ad4e6` | `#23707b` |
@@ -122,6 +120,7 @@ Off-palette grays are a palette role plus a fixed per-channel offset, chosen so 
 | Name | Formula | Graphite value | Use |
 | --- | --- | --- | --- |
 | `commentGray` | `fgSubtle` - 3 (light: + 3) | `#69676c` | Syntax comments (VS Code, Zed); ignored/unreachable (Zed) |
+| `keywordColor` | `error` mixed 30% toward `#888888` (light: `#555555`) | `#d96d8c` | Syntax keywords, operators, tags (VS Code, Zed); not italic |
 | `elevatedSurface` | `chromeBg` + 2 | `#1e1e1e` | Zed `elevated_surface.background` |
 | `disabledGray` | `editorBg` + 4 (light: - 4) | `#2c2c2c` | Zed disabled borders, pane borders, dim black |
 | `focusBorder` | Per variant (Graphite `#56545a`, Classic `#565458`, Espresso `#565256`, Nautilus `#57575d`, Clay `#5a5a5a`, Paper `#aba8a0`) | `#56545a` | Zed focused borders |
@@ -140,17 +139,18 @@ Use these when building a new target so the same concept gets the same role ever
 
 VS Code and Zed both remap syntax colors per variant. Follow this table for new targets.
 
-Syntax colors stay the same across variants. Every dark variant uses Graphite's exact `error`, `warning`, `success`, `info`, and `purple` values. Paper uses the same hues, darkened to keep about 4.6:1 contrast on its editor. Only `accent` (strings) and the neutral grays change per variant.
+Syntax colors stay the same across variants. Every dark variant uses Graphite's exact `error`, `warning`, `success`, `info`, and `purple` values. `keywordColor` is derived from `error` with a fixed gray, so it also matches across dark variants. Paper uses the same hues, darkened to keep about 4.6:1 contrast on its editor. Only `accent` (strings) and the neutral grays change per variant.
 
 #### Code
 
 | Role | Syntax categories |
 | --- | --- |
-| `error` | Keywords, storage modifiers, operators, tags, regex delimiters, special punctuation, invalid code |
+| `keywordColor` | Keywords, storage modifiers, operators, tags, regex delimiters, special punctuation |
+| `error` | Invalid code |
 | `warning` | Parameters, placeholders, symbols, interpolation, special strings, CSS/SCSS variables, deprecated code |
 | `accent` | Strings, regex |
 | `success` | Functions, methods, constructors |
-| `info` | Types, storage types (`const`, `function`, `class`), classes, modules, namespaces, attributes, enums, inherited classes |
+| `info` | Types, storage types (`const`, `function`, `class`, not italic), classes, modules, namespaces, attributes, enums, inherited classes |
 | `purple` | Numbers, constants, booleans, escapes, labels |
 | `fg` | Variables, properties, object keys, default text |
 | `fgSecondary` | Built-in variables (`self`, `this`), vendor prefixes |
@@ -241,7 +241,7 @@ Bracket pair colors (VS Code) and Zed `accents` use the same order: `error`, `wa
 
 - **VS Code:** Workbench `colors` and `tokenColors` are both remapped.
 - **Zed:** The entire `style` object is remapped, including syntax and terminal colors, plus the derived grays above.
-- **Chrome:** Colors are `[r, g, b]` arrays. Frame, tabs, NTP header, and buttons use `overlayBg`; toolbar, omnibox, NTP background, and text use the derived grays above. Only `ntp_link` (`[50, 50, 250]`) is fixed across variants. Taglines live in `taglineById` in `src/generators/chrome.ts`.
+- **Chrome:** Colors are `[r, g, b]` arrays. Frame, tabs, NTP header, and buttons use `overlayBg`; toolbar, omnibox, NTP background, and text use the derived grays above. Only `ntp_link` (`[50, 50, 250]`) is fixed across variants. Clay shifts the toolbar and omnibox 4 steps darker, and the frame and background tabs 9 steps darker so the active tab stands out (`shiftById`). Taglines live in `taglineById` in `src/generators/chrome.ts`.
 
 ## Adding a new target
 

@@ -36,6 +36,21 @@ const roleByRgb: Record<string, ChromeRole> = Object.freeze({
   "250,250,250": { role: "editorBg", offset: 210, lightOffset: -210 }, // primary text
 });
 
+// Per-variant shifts added on top of the role offsets above. Chrome paints the active
+// tab with the toolbar color and the tab strip with the frame color, so the two must
+// stay far enough apart. Clay darkens its toolbar band (toolbar, bookmarks bar, and
+// omnibox) slightly, and darkens the frame further so the active tab stands out.
+type ShiftGroup = "toolbar" | "frame";
+const shiftById: Record<string, Partial<Record<ShiftGroup, number>>> = Object.freeze({
+  clay: { toolbar: -4, frame: -9 },
+});
+
+function shiftGroup(key: string): ShiftGroup | undefined {
+  if (key === "toolbar" || key === "omnibox_background") return "toolbar";
+  if (key.startsWith("frame") || key.startsWith("background_tab")) return "frame";
+  return undefined;
+}
+
 // Folder name + description tagline per variant; the name comes from the variant itself.
 const taglineById: Record<string, string> = Object.freeze({
   graphite: "A muted graphite dark theme with neutral accents.",
@@ -66,19 +81,26 @@ function buildManifest(baseManifest: ChromeManifest, variant: ThemeVariantSource
     ...baseManifest,
     name: variant.name,
     description: `${variant.name} - ${taglineById[variant.id] ?? ""}`.trim(),
-    theme: { colors: mapColors(baseManifest.theme.colors, variant.palette) },
+    theme: { colors: mapColors(baseManifest.theme.colors, variant) },
   };
 }
 
-function mapColors(colors: Record<string, Rgb>, palette: ThemePalette): Record<string, Rgb> {
+function mapColors(colors: Record<string, Rgb>, variant: ThemeVariantSource): Record<string, Rgb> {
+  const { palette } = variant;
   const result: Record<string, Rgb> = {};
   const light = isLightPalette(palette);
+  const shifts = shiftById[variant.id] ?? {};
 
   for (const [key, value] of Object.entries(colors)) {
     const entry = roleByRgb[value.join(",")];
-    result[key] = entry
-      ? offsetRgb(hexToRgb(palette[entry.role]), light ? entry.lightOffset : entry.offset)
-      : value;
+    if (!entry) {
+      result[key] = value;
+      continue;
+    }
+
+    const group = shiftGroup(key);
+    const shift = group ? (shifts[group] ?? 0) : 0;
+    result[key] = offsetRgb(hexToRgb(palette[entry.role]), (light ? entry.lightOffset : entry.offset) + shift);
   }
 
   return result;

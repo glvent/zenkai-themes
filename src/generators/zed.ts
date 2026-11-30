@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-import { commentGray, darkenHex, isLightPalette, offsetHex } from "../palettes/color";
+import { commentGray, darkenHex, isLightPalette, keywordColor, offsetHex } from "../palettes/color";
 import { variants } from "../palettes";
 import type { ThemePalette, ThemeVariantSource } from "../palettes/types";
 
@@ -29,17 +29,15 @@ const zedRoleByHex: Record<string, RoleEntry> = Object.freeze({
   "#1c1c1c": { role: "chromeBg" },
   "#202020": { role: "overlayBg" },
   "#232323": { role: "commandCenterBg" },
-  "#242424": { role: "sidebarBg" },
   "#252525": { role: "raisedBg" },
   "#282828": { role: "editorBg" },
-  "#2e2e2e": { role: "activityBarBorder" },
   "#323232": { role: "border" },
   "#383838": { role: "indentGuideInactive" },
   "#39383a": { role: "surfaceBg" },
   "#3a3a3a": { role: "chromeBorder" },
   "#434344": { role: "panelBorder" },
+  "#494949": { role: "indentGuideActive" },
   "#555356": { role: "interactionBg" },
-  "#5a5a5a": { role: "indentGuideActive" },
   "#5ad4e6": { role: "info" },
   "#6c6a6f": { role: "fgSubtle" },
   "#6e6c71": { role: "fgStatus" },
@@ -63,7 +61,7 @@ const zedRoleByHex: Record<string, RoleEntry> = Object.freeze({
   "#3f94a1": { role: "info", darken: DIM_FACTOR },
 });
 
-// Off-palette grays the Graphite Zed theme uses. The first three are derived from
+// Off-palette colors the Graphite Zed theme uses. All but focusBorder are derived from
 // palette roles (formulas chosen to reproduce Graphite exactly); focusBorder has a
 // non-uniform delta from interactionBg, so it is given per variant below.
 const focusBorderById: Record<string, string> = Object.freeze({
@@ -75,12 +73,15 @@ const focusBorderById: Record<string, string> = Object.freeze({
   paper: "#aba8a0",
 });
 
-const extraRoleByHex: Record<string, "elevatedSurface" | "disabledGray" | "commentGray" | "focusBorder"> =
+type ExtraRole = "elevatedSurface" | "disabledGray" | "commentGray" | "focusBorder" | "keywordColor";
+
+const extraRoleByHex: Record<string, ExtraRole> =
   Object.freeze({
     "#1e1e1e": "elevatedSurface",
     "#2c2c2c": "disabledGray",
     "#56545a": "focusBorder",
     "#69676c": "commentGray",
+    "#d96d8c": "keywordColor",
   });
 
 export function generateZedThemes(): void {
@@ -158,10 +159,7 @@ function mapColor(colorValue: string, variant: ThemeVariantSource): string {
   return `${finalHex}${alphaSuffix}`;
 }
 
-function resolveExtra(
-  extra: "elevatedSurface" | "disabledGray" | "commentGray" | "focusBorder",
-  variant: ThemeVariantSource,
-): string {
+function resolveExtra(extra: ExtraRole, variant: ThemeVariantSource): string {
   const { palette } = variant;
 
   switch (extra) {
@@ -172,6 +170,8 @@ function resolveExtra(
       return offsetHex(palette.editorBg, isLightPalette(palette) ? -4 : 4);
     case "commentGray":
       return commentGray(palette);
+    case "keywordColor":
+      return keywordColor(palette);
     case "focusBorder":
       return focusBorderById[variant.id] ?? palette.interactionBg;
   }

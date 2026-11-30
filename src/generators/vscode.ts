@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 import graphiteTheme from "../bases/vscode.json";
-import { commentGray, isLightPalette } from "../palettes/color";
+import { commentGray, isLightPalette, keywordColor } from "../palettes/color";
 import { variants } from "../palettes";
 import type { ThemePalette, ThemeVariantSource } from "../palettes/types";
 
@@ -22,17 +22,15 @@ const graphiteRoleByHex: Record<string, keyof ThemePalette> = Object.freeze({
   "#1c1c1c": "chromeBg",
   "#202020": "overlayBg",
   "#232323": "commandCenterBg",
-  "#242424": "sidebarBg",
   "#252525": "raisedBg",
   "#282828": "editorBg",
-  "#2e2e2e": "activityBarBorder",
   "#323232": "border",
   "#383838": "indentGuideInactive",
   "#39383a": "surfaceBg",
   "#3a3a3a": "chromeBorder",
   "#434344": "panelBorder",
+  "#494949": "indentGuideActive",
   "#555356": "interactionBg",
-  "#5a5a5a": "indentGuideActive",
   "#5ad4e6": "info",
   "#6c6a6f": "fgSubtle",
   "#6e6c71": "fgStatus",
@@ -52,6 +50,7 @@ const graphiteRoleByHex: Record<string, keyof ThemePalette> = Object.freeze({
 // Off-palette Graphite colors derived from a palette role.
 const derivedByHex: Record<string, (palette: ThemePalette) => string> = Object.freeze({
   "#69676c": commentGray,
+  "#d96d8c": keywordColor,
 });
 
 export function generateVscodeThemes(): void {

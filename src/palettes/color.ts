@@ -16,6 +16,24 @@ export function commentGray(palette: ThemePalette): string {
   return offsetHex(palette.fgSubtle, isLightPalette(palette) ? 3 : -3);
 }
 
+// Keyword pink for syntax: error blended 30% toward a fixed neutral gray, so keywords sit
+// calmer than error diagnostics, badges, and deletions, which keep the full error color.
+// The gray is fixed rather than a palette role so every dark variant shares one value.
+// Light palettes blend toward a darker gray to keep keyword contrast above 4.5:1.
+export function keywordColor(palette: ThemePalette): string {
+  return mixHex(palette.error, isLightPalette(palette) ? "#555555" : "#888888", 0.3);
+}
+
+// Blend each channel from one color toward another by a 0 to 1 amount.
+export function mixHex(from: string, to: string, amount: number): string {
+  const target = hexToRgb(to);
+  return rgbToHex(
+    hexToRgb(from).map((channel, index) =>
+      clampByte(Math.round(channel + (target[index] - channel) * amount)),
+    ) as Rgb,
+  );
+}
+
 // Shift every channel by a fixed amount, clamped to the byte range.
 export function offsetHex(hex: string, delta: number): string {
   return rgbToHex(offsetRgb(hexToRgb(hex), delta));
