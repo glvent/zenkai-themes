@@ -29,8 +29,8 @@ test("popup transparency applies alpha to popup menu backgrounds", () => {
     popupTransparency: 0.4,
   });
 
-  assert.equal(overrides["menu.background"], "#20202066");
-  assert.equal(overrides["dropdown.background"], "#20202066");
+  assert.equal(overrides["menu.background"], "#39383a66");
+  assert.equal(overrides["dropdown.background"], "#28282866");
   assert.equal(overrides["dropdown.listBackground"], "#20202066");
   assert.equal(overrides["editorSuggestWidget.background"], "#20202066");
   assert.equal(overrides["editorHoverWidget.background"], "#20202066");

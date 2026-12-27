@@ -145,3 +145,14 @@ test("theme type follows each variant's appearance", () => {
     assert.equal(theme.type, expected[themeName], `${themeName} type mismatch`);
   }
 });
+
+// Codex draws its prompt box with menu.background and the strip above it with dropdown.background.
+test("chat prompt surfaces stay distinct from the sidebar and each other", () => {
+  for (const [themeName, theme] of bundledThemes) {
+    const surfaces = ["sideBar.background", "dropdown.background", "menu.background"].map(
+      (key) => (theme.colors as Record<string, string>)[key]
+    );
+    assert.equal(new Set(surfaces).size, 3, `${themeName} chat prompt surfaces blend together`);
+    assert.notEqual(theme.colors["menu.separatorBackground"], theme.colors["menu.background"]);
+  }
+});
