@@ -21,13 +21,9 @@ export const nautilusVariant: ThemeVariantSource = {
 
     commandCenterBg: "#232427",
 
-    sidebarBg: "#242427",
-
     raisedBg: "#262629",
 
     editorBg: "#292a2d",
-
-    activityBarBorder: "#2e2f32",
 
     border: "#323336",
 
@@ -41,7 +37,7 @@ export const nautilusVariant: ThemeVariantSource = {
 
     interactionBg: "#55565a",
 
-    indentGuideActive: "#5a5b60",
+    indentGuideActive: "#494a4e",
 
     info: "#5ad4e6",
 
@@ -56,6 +52,8 @@ export const nautilusVariant: ThemeVariantSource = {
     fgSidebar: "#8e8f94",
 
     accent: "#5278a0",
+
+    findMatchBg: "#002954",
 
     purple: "#948ae3",
 

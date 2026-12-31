@@ -2,10 +2,8 @@ export type ThemePalette = {
   chromeBg: string;
   overlayBg: string;
   commandCenterBg: string;
-  sidebarBg: string;
   raisedBg: string;
   editorBg: string;
-  activityBarBorder: string;
   border: string;
   indentGuideInactive: string;
   surfaceBg: string;
@@ -22,6 +20,7 @@ export type ThemePalette = {
   purple: string;
   fgSecondary: string;
   accent: string;
+  findMatchBg: string;
   fg: string;
   error: string;
   warning: string;

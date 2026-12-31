@@ -1,7 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 
-import { commentGray, darkenHex, isLightPalette, offsetHex } from "../palettes/color";
+import { commentGray, darkenHex, isLightPalette, keywordColor, mixHex, offsetHex } from "../palettes/color";
+import { DIM_FACTOR, codeBackgrounds, readableText } from "../palettes/contrast";
 import { variants } from "../palettes";
 import type { ThemePalette, ThemeVariantSource } from "../palettes/types";
 
@@ -23,23 +24,19 @@ type DirectRole = { role: keyof ThemePalette };
 type DimRole = { role: keyof ThemePalette; darken: number };
 type RoleEntry = DirectRole | DimRole;
 
-const DIM_FACTOR = 0.7;
-
 const zedRoleByHex: Record<string, RoleEntry> = Object.freeze({
   "#1c1c1c": { role: "chromeBg" },
   "#202020": { role: "overlayBg" },
   "#232323": { role: "commandCenterBg" },
-  "#242424": { role: "sidebarBg" },
   "#252525": { role: "raisedBg" },
   "#282828": { role: "editorBg" },
-  "#2e2e2e": { role: "activityBarBorder" },
   "#323232": { role: "border" },
   "#383838": { role: "indentGuideInactive" },
   "#39383a": { role: "surfaceBg" },
   "#3a3a3a": { role: "chromeBorder" },
   "#434344": { role: "panelBorder" },
+  "#494949": { role: "indentGuideActive" },
   "#555356": { role: "interactionBg" },
-  "#5a5a5a": { role: "indentGuideActive" },
   "#5ad4e6": { role: "info" },
   "#6c6a6f": { role: "fgSubtle" },
   "#6e6c71": { role: "fgStatus" },
@@ -48,6 +45,7 @@ const zedRoleByHex: Record<string, RoleEntry> = Object.freeze({
   "#8e8b93": { role: "fgSidebar" },
   "#948ae3": { role: "purple" },
   "#bab6c0": { role: "fgSecondary" },
+  "#382000": { role: "findMatchBg" },
   "#f0a84a": { role: "accent" },
   "#f7f1ff": { role: "fg" },
   "#fc618d": { role: "error" },
@@ -63,7 +61,7 @@ const zedRoleByHex: Record<string, RoleEntry> = Object.freeze({
   "#3f94a1": { role: "info", darken: DIM_FACTOR },
 });
 
-// Off-palette grays the Graphite Zed theme uses. The first three are derived from
+// Off-palette colors the Graphite Zed theme uses. All but focusBorder are derived from
 // palette roles (formulas chosen to reproduce Graphite exactly); focusBorder has a
 // non-uniform delta from interactionBg, so it is given per variant below.
 const focusBorderById: Record<string, string> = Object.freeze({
@@ -75,13 +73,50 @@ const focusBorderById: Record<string, string> = Object.freeze({
   paper: "#aba8a0",
 });
 
-const extraRoleByHex: Record<string, "elevatedSurface" | "disabledGray" | "commentGray" | "focusBorder"> =
+type ExtraRole = "elevatedSurface" | "disabledGray" | "commentGray" | "focusBorder" | "keywordColor";
+
+const extraRoleByHex: Record<string, ExtraRole> =
   Object.freeze({
     "#1e1e1e": "elevatedSurface",
     "#2c2c2c": "disabledGray",
     "#56545a": "focusBorder",
     "#69676c": "commentGray",
+    "#d96d8c": "keywordColor",
   });
+
+// Zed draws inline diagnostics on a 5% tint of their own color. The extra 1% leaves room for
+// the tint changing along with the raised color.
+const DIAGNOSTIC_TINT_OPACITY = 0.06;
+const diagnosticKeys = ["error", "warning", "info", "hint"] as const;
+
+// Text Zed draws inside the editor besides `syntax`.
+const editorTextKeys = [
+  "editor.foreground",
+  "editor.line_number",
+  "editor.active_line_number",
+  "predictive",
+  "unreachable",
+  "success",
+] as const;
+
+// Text in panels, tabs, menus, and toolbars. `text.disabled` and `ignored` are left out:
+// both are dim to show state, and raising `ignored` would make ignored files look like others.
+const interfaceTextKeys = [
+  "text",
+  "text.muted",
+  "text.placeholder",
+  "text.accent",
+  "hidden",
+  "created",
+  "modified",
+  "deleted",
+  "conflict",
+  "renamed",
+] as const;
+
+// Black and dim black stay near the background, as terminal programs expect.
+const terminalTextKey =
+  /^terminal\.(foreground|bright_foreground|dim_foreground|ansi\.(?!background$|black$|dim_black$).+)$/;
 
 export function generateZedThemes(): void {
   const baseTheme = JSON.parse(fs.readFileSync(baseThemePath, "utf8")) as ZedTheme;
@@ -107,10 +142,51 @@ function buildThemeDocument(baseTheme: ZedTheme, variant: ThemeVariantSource): Z
       {
         name: variant.name,
         appearance: isLightPalette(variant.palette) ? "light" : "dark",
-        style: mapStyle(baseStyle, variant) as ThemeStyle,
+        style: withReadableText(mapStyle(baseStyle, variant) as ThemeStyle, variant),
       },
     ],
   };
+}
+
+// Raise text to WCAG AA on every background Zed draws it on.
+function withReadableText(style: ThemeStyle, variant: ThemeVariantSource): ThemeStyle {
+  const { palette } = variant;
+  const syntax = style.syntax as Record<string, { color: string }>;
+  const raise = (
+    keys: readonly string[],
+    backgrounds: (palette: ThemePalette, hex: string) => string[],
+  ) =>
+    Object.fromEntries(
+      keys.map((key) => {
+        const hex = style[key] as string;
+        return [key, readableText(hex, palette, (other) => backgrounds(other, hex))];
+      }),
+    );
+
+  return {
+    ...style,
+    ...raise(editorTextKeys, codeBackgrounds),
+    ...raise(interfaceTextKeys, interfaceBackgrounds),
+    ...raise(diagnosticKeys, (other, hex) => [
+      ...interfaceBackgrounds(other),
+      ...codeBackgrounds(other).map((bg) => mixHex(bg, hex, DIAGNOSTIC_TINT_OPACITY)),
+    ]),
+    ...raise(
+      Object.keys(style).filter((key) => terminalTextKey.test(key)),
+      (other) => [other.editorBg],
+    ),
+    syntax: Object.fromEntries(
+      Object.entries(syntax).map(([name, rule]) => [
+        name,
+        { ...rule, color: readableText(rule.color, palette, codeBackgrounds) },
+      ]),
+    ),
+  };
+}
+
+// Panels, tabs and toolbars, popups, and selected rows (`ghost_element.selected`).
+function interfaceBackgrounds(palette: ThemePalette): string[] {
+  return [palette.chromeBg, palette.editorBg, offsetHex(palette.chromeBg, 2), palette.border];
 }
 
 function mapStyle(value: unknown, variant: ThemeVariantSource): unknown {
@@ -158,10 +234,7 @@ function mapColor(colorValue: string, variant: ThemeVariantSource): string {
   return `${finalHex}${alphaSuffix}`;
 }
 
-function resolveExtra(
-  extra: "elevatedSurface" | "disabledGray" | "commentGray" | "focusBorder",
-  variant: ThemeVariantSource,
-): string {
+function resolveExtra(extra: ExtraRole, variant: ThemeVariantSource): string {
   const { palette } = variant;
 
   switch (extra) {
@@ -172,6 +245,8 @@ function resolveExtra(
       return offsetHex(palette.editorBg, isLightPalette(palette) ? -4 : 4);
     case "commentGray":
       return commentGray(palette);
+    case "keywordColor":
+      return keywordColor(palette);
     case "focusBorder":
       return focusBorderById[variant.id] ?? palette.interactionBg;
   }

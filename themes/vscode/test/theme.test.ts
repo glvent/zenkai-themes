@@ -9,7 +9,9 @@ import clayTheme from "../themes/zenkai-clay.json";
 import graphiteTheme from "../themes/zenkai-graphite.json";
 import nautilusTheme from "../themes/zenkai-nautilus.json";
 import paperTheme from "../themes/zenkai-paper.json";
-import { commentGray } from "../../../src/palettes/color";
+import { commentGray, ensureContrast, keywordColor } from "../../../src/palettes/color";
+import { codeBackgrounds, readableText, tinted } from "../../../src/palettes/contrast";
+import type { ThemePalette } from "../../../src/palettes/types";
 import classicVariant from "../../../src/palettes/variants/classic";
 import espressoVariant from "../../../src/palettes/variants/espresso";
 import clayVariant from "../../../src/palettes/variants/clay";
@@ -48,13 +50,15 @@ test("tokenColors share scopes and remap colors through each variant palette", (
     const foregroundOf = (scope: string) =>
       theme.tokenColors.find((rule) => rule.scope === scope)?.settings.foreground;
 
+    const readable = (hex: string) => readableText(hex, palette, codeBackgrounds);
+
     assert.deepEqual(scopes, graphiteRules.map((rule) => rule.scope), `${themeName} token scopes diverged`);
-    assert.equal(foregroundOf("string"), palette.accent, `${themeName} string color mismatch`);
-    assert.equal(foregroundOf("keyword"), palette.error, `${themeName} keyword color mismatch`);
-    assert.equal(foregroundOf("constant.numeric"), palette.purple, `${themeName} number color mismatch`);
+    assert.equal(foregroundOf("string"), readable(palette.accent), `${themeName} string color mismatch`);
+    assert.equal(foregroundOf("keyword"), readable(keywordColor(palette)), `${themeName} keyword color mismatch`);
+    assert.equal(foregroundOf("constant.numeric"), readable(palette.purple), `${themeName} number color mismatch`);
     assert.equal(
       theme.tokenColors[0]?.settings.foreground,
-      commentGray(palette),
+      readable(commentGray(palette)),
       `${themeName} comment color mismatch`
     );
   }
@@ -72,12 +76,13 @@ test("bundled themes keep the managed keys required by customization", () => {
   }
 });
 
+// Selected rows on every surface that holds accent-colored labels.
+const accentRows = (palette: ThemePalette) =>
+  [palette.chromeBg, palette.editorBg, palette.overlayBg, palette.surfaceBg].map((bg) => tinted(bg, palette));
+
 test("UI accents spread across palette roles by group", () => {
   const keysByRole = {
     accent: [
-      "tab.activeForeground",
-      "panelTitle.activeForeground",
-      "list.activeSelectionForeground",
       "editor.findMatchBorder",
       "editorLightBulb.foreground",
     ],
@@ -90,6 +95,11 @@ test("UI accents spread across palette roles by group", () => {
 
   for (const [themeName, theme, variant] of bundledThemes) {
     const colors = theme.colors as Record<string, string>;
+    const accentLabel = ensureContrast(variant.palette.accent, accentRows(variant.palette), 4.5);
+
+    for (const key of ["tab.activeForeground", "panelTitle.activeForeground", "list.activeSelectionForeground"]) {
+      assert.equal(colors[key], accentLabel, `${themeName} ${key} should use the readable accent`);
+    }
 
     for (const [role, keys] of Object.entries(keysByRole)) {
       for (const key of keys) {
@@ -143,5 +153,16 @@ test("theme type follows each variant's appearance", () => {
 
   for (const [themeName, theme] of bundledThemes) {
     assert.equal(theme.type, expected[themeName], `${themeName} type mismatch`);
+  }
+});
+
+// Codex draws its prompt box with menu.background and the strip above it with dropdown.background.
+test("chat prompt surfaces stay distinct from the sidebar and each other", () => {
+  for (const [themeName, theme] of bundledThemes) {
+    const surfaces = ["sideBar.background", "dropdown.background", "menu.background"].map(
+      (key) => (theme.colors as Record<string, string>)[key]
+    );
+    assert.equal(new Set(surfaces).size, 3, `${themeName} chat prompt surfaces blend together`);
+    assert.notEqual(theme.colors["menu.separatorBackground"], theme.colors["menu.background"]);
   }
 });
