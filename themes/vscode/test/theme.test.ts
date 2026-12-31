@@ -10,6 +10,7 @@ import graphiteTheme from "../themes/zenkai-graphite.json";
 import nautilusTheme from "../themes/zenkai-nautilus.json";
 import paperTheme from "../themes/zenkai-paper.json";
 import { commentGray, keywordColor } from "../../../src/palettes/color";
+import { codeBackgrounds, readableText } from "../../../src/palettes/contrast";
 import classicVariant from "../../../src/palettes/variants/classic";
 import espressoVariant from "../../../src/palettes/variants/espresso";
 import clayVariant from "../../../src/palettes/variants/clay";
@@ -48,13 +49,15 @@ test("tokenColors share scopes and remap colors through each variant palette", (
     const foregroundOf = (scope: string) =>
       theme.tokenColors.find((rule) => rule.scope === scope)?.settings.foreground;
 
+    const readable = (hex: string) => readableText(hex, palette, codeBackgrounds);
+
     assert.deepEqual(scopes, graphiteRules.map((rule) => rule.scope), `${themeName} token scopes diverged`);
-    assert.equal(foregroundOf("string"), palette.accent, `${themeName} string color mismatch`);
-    assert.equal(foregroundOf("keyword"), keywordColor(palette), `${themeName} keyword color mismatch`);
-    assert.equal(foregroundOf("constant.numeric"), palette.purple, `${themeName} number color mismatch`);
+    assert.equal(foregroundOf("string"), readable(palette.accent), `${themeName} string color mismatch`);
+    assert.equal(foregroundOf("keyword"), readable(keywordColor(palette)), `${themeName} keyword color mismatch`);
+    assert.equal(foregroundOf("constant.numeric"), readable(palette.purple), `${themeName} number color mismatch`);
     assert.equal(
       theme.tokenColors[0]?.settings.foreground,
-      commentGray(palette),
+      readable(commentGray(palette)),
       `${themeName} comment color mismatch`
     );
   }

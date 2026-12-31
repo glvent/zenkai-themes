@@ -58,11 +58,56 @@ for (const variant of variants) {
   });
 }
 
+for (const variant of variants) {
+  test(`${variant.name} for Zed keeps panel and terminal text at WCAG AA`, () => {
+    const style = readStyle(variant.id);
+    const check = (key: string, background: string) => {
+      const ratio = contrastRatio(style[key], background.slice(0, 7));
+      assert.ok(ratio >= 4.5, `${key} ${style[key]} is ${ratio.toFixed(2)}:1 on ${background}`);
+    };
+
+    for (const key of [
+      "text",
+      "text.muted",
+      "text.placeholder",
+      "text.accent",
+      "hidden",
+      "created",
+      "modified",
+      "deleted",
+      "conflict",
+      "renamed",
+      "error",
+      "warning",
+      "info",
+      "hint",
+    ]) {
+      check(key, style["panel.background"]);
+      check(key, style["tab.inactive_background"]);
+      check(key, style["elevated_surface.background"]);
+      check(key, style["ghost_element.selected"]);
+    }
+
+    // Black, dim black, and the background itself are not text colors.
+    const notText = /background$|\.(dim_)?black$/;
+    for (const key of Object.keys(style)) {
+      if (key.startsWith("terminal.") && !notText.test(key)) {
+        check(key, style["terminal.background"]);
+      }
+    }
+  });
+}
+
 test("shared Zed syntax colors match across dark variants", () => {
   const [first, ...rest] = ["graphite", "classic", "espresso", "nautilus", "clay"].map(readStyle);
   for (const name of ["keyword", "number", "function", "type", "variable.parameter"]) {
     for (const style of rest) {
       assert.equal(style.syntax[name].color, first.syntax[name].color, name);
+    }
+  }
+  for (const name of ["red", "dim_red", "dim_magenta"]) {
+    for (const style of rest) {
+      assert.equal(style[`terminal.ansi.${name}`], first[`terminal.ansi.${name}`], name);
     }
   }
 });

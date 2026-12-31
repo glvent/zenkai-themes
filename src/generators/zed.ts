@@ -1,15 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 
-import {
-  commentGray,
-  darkenHex,
-  ensureContrast,
-  isLightPalette,
-  keywordColor,
-  mixHex,
-  offsetHex,
-} from "../palettes/color";
+import { commentGray, darkenHex, isLightPalette, keywordColor, mixHex, offsetHex } from "../palettes/color";
+import { DIM_FACTOR, codeBackgrounds, readableText } from "../palettes/contrast";
 import { variants } from "../palettes";
 import type { ThemePalette, ThemeVariantSource } from "../palettes/types";
 
@@ -30,8 +23,6 @@ type ZedTheme = {
 type DirectRole = { role: keyof ThemePalette };
 type DimRole = { role: keyof ThemePalette; darken: number };
 type RoleEntry = DirectRole | DimRole;
-
-const DIM_FACTOR = 0.7;
 
 const zedRoleByHex: Record<string, RoleEntry> = Object.freeze({
   "#1c1c1c": { role: "chromeBg" },
@@ -92,19 +83,12 @@ const extraRoleByHex: Record<string, ExtraRole> =
     "#d96d8c": "keywordColor",
   });
 
-// WCAG AA minimum for normal-size text.
-const AA_TEXT_CONTRAST = 4.5;
-
-// Opacity of `editor.active_line.background` over the editor: `fg` at 0c (4.7%), rounded up so
-// color rounding cannot push text below the minimum.
-const ACTIVE_LINE_OPACITY = 0.05;
-
 // Zed draws inline diagnostics on a 5% tint of their own color. The extra 1% leaves room for
 // the tint changing along with the raised color.
 const DIAGNOSTIC_TINT_OPACITY = 0.06;
 const diagnosticKeys = ["error", "warning", "info", "hint"] as const;
 
-// Other text Zed draws inside the editor besides `syntax`.
+// Text Zed draws inside the editor besides `syntax`.
 const editorTextKeys = [
   "editor.foreground",
   "editor.line_number",
@@ -113,6 +97,25 @@ const editorTextKeys = [
   "unreachable",
   "success",
 ] as const;
+
+// Text in panels, tabs, menus, and toolbars. `text.disabled` and `ignored` are left out:
+// both are dim to show state, and raising `ignored` would make ignored files look like others.
+const interfaceTextKeys = [
+  "text",
+  "text.muted",
+  "text.placeholder",
+  "text.accent",
+  "hidden",
+  "created",
+  "modified",
+  "deleted",
+  "conflict",
+  "renamed",
+] as const;
+
+// Black and dim black stay near the background, as terminal programs expect.
+const terminalTextKey =
+  /^terminal\.(foreground|bright_foreground|dim_foreground|ansi\.(?!background$|black$|dim_black$).+)$/;
 
 export function generateZedThemes(): void {
   const baseTheme = JSON.parse(fs.readFileSync(baseThemePath, "utf8")) as ZedTheme;
@@ -138,51 +141,51 @@ function buildThemeDocument(baseTheme: ZedTheme, variant: ThemeVariantSource): Z
       {
         name: variant.name,
         appearance: isLightPalette(variant.palette) ? "light" : "dark",
-        style: withReadableEditorText(mapStyle(baseStyle, variant) as ThemeStyle, variant),
+        style: withReadableText(mapStyle(baseStyle, variant) as ThemeStyle, variant),
       },
     ],
   };
 }
 
-// Raise editor text to WCAG AA on both the plain editor and the active line, and inline
-// diagnostics on their tint over either.
-function withReadableEditorText(style: ThemeStyle, variant: ThemeVariantSource): ThemeStyle {
-  const readable = (hex: string) =>
-    ensureContrast(hex, editorTextBackgrounds(hex, variant), AA_TEXT_CONTRAST);
-  const readableDiagnostic = (hex: string) =>
-    ensureContrast(
-      hex,
-      editorTextBackgrounds(hex, variant).map((bg) => mixHex(bg, hex, DIAGNOSTIC_TINT_OPACITY)),
-      AA_TEXT_CONTRAST,
-    );
+// Raise text to WCAG AA on every background Zed draws it on.
+function withReadableText(style: ThemeStyle, variant: ThemeVariantSource): ThemeStyle {
+  const { palette } = variant;
   const syntax = style.syntax as Record<string, { color: string }>;
+  const raise = (
+    keys: readonly string[],
+    backgrounds: (palette: ThemePalette, hex: string) => string[],
+  ) =>
+    Object.fromEntries(
+      keys.map((key) => {
+        const hex = style[key] as string;
+        return [key, readableText(hex, palette, (other) => backgrounds(other, hex))];
+      }),
+    );
 
   return {
     ...style,
-    ...Object.fromEntries(editorTextKeys.map((key) => [key, readable(style[key] as string)])),
-    ...Object.fromEntries(
-      diagnosticKeys.map((key) => [key, readableDiagnostic(style[key] as string)]),
+    ...raise(editorTextKeys, codeBackgrounds),
+    ...raise(interfaceTextKeys, interfaceBackgrounds),
+    ...raise(diagnosticKeys, (other, hex) => [
+      ...interfaceBackgrounds(other),
+      ...codeBackgrounds(other).map((bg) => mixHex(bg, hex, DIAGNOSTIC_TINT_OPACITY)),
+    ]),
+    ...raise(
+      Object.keys(style).filter((key) => terminalTextKey.test(key)),
+      (other) => [other.editorBg],
     ),
     syntax: Object.fromEntries(
-      Object.entries(syntax).map(([name, rule]) => [name, { ...rule, color: readable(rule.color) }]),
+      Object.entries(syntax).map(([name, rule]) => [
+        name,
+        { ...rule, color: readableText(rule.color, palette, codeBackgrounds) },
+      ]),
     ),
   };
 }
 
-// Syntax colors shared by several variants are checked against all of their editors, so they
-// stay identical across those variants after the contrast lift.
-function editorTextBackgrounds(hex: string, variant: ThemeVariantSource): string[] {
-  const light = isLightPalette(variant.palette);
-  const sharing = variants.filter(
-    ({ palette }) =>
-      isLightPalette(palette) === light &&
-      [...Object.values(palette), keywordColor(palette)].includes(hex),
-  );
-
-  return [variant, ...sharing].flatMap(({ palette }) => [
-    palette.editorBg,
-    mixHex(palette.editorBg, palette.fg, ACTIVE_LINE_OPACITY),
-  ]);
+// Panels, tabs and toolbars, popups, and selected rows (`ghost_element.selected`).
+function interfaceBackgrounds(palette: ThemePalette): string[] {
+  return [palette.chromeBg, palette.editorBg, offsetHex(palette.chromeBg, 2), palette.border];
 }
 
 function mapStyle(value: unknown, variant: ThemeVariantSource): unknown {

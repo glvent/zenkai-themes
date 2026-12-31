@@ -2,7 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 
 import graphiteTheme from "../bases/vscode.json";
-import { commentGray, isLightPalette, keywordColor } from "../palettes/color";
+import { commentGray, isLightPalette, keywordColor, mixHex } from "../palettes/color";
+import { codeBackgrounds, readableText, tinted } from "../palettes/contrast";
 import { variants } from "../palettes";
 import type { ThemePalette, ThemeVariantSource } from "../palettes/types";
 
@@ -53,6 +54,107 @@ const derivedByHex: Record<string, (palette: ThemePalette) => string> = Object.f
   "#d96d8c": keywordColor,
 });
 
+// Workbench text raised to WCAG AA, grouped by the backgrounds it is drawn on. Disabled,
+// ignored, and inactive-window text stays dim on purpose, and accent-colored labels keep the
+// exact accent because the extension's accent settings replace them.
+const readableTextGroups: ReadonlyArray<{
+  backgrounds: (palette: ThemePalette) => string[];
+  keys: readonly string[];
+}> = [
+  {
+    backgrounds: codeBackgrounds,
+    keys: [
+      "editor.foreground",
+      "editorLineNumber.foreground",
+      "editorLineNumber.activeForeground",
+      "editorLineNumber.dimmedForeground",
+      "editorGhostText.foreground",
+      "editorCodeLens.foreground",
+      "editor.placeholder.foreground",
+      "editor.foldPlaceholderForeground",
+      "git.blame.editorDecorationForeground",
+      "editorBracketHighlight.foreground1",
+      "editorBracketHighlight.foreground2",
+      "editorBracketHighlight.foreground3",
+      "editorBracketHighlight.foreground4",
+      "editorBracketHighlight.foreground5",
+      "editorBracketHighlight.foreground6",
+      "editorBracketHighlight.unexpectedBracket.foreground",
+    ],
+  },
+  {
+    // Side bar, title bar, and status bar, including hovered rows.
+    backgrounds: (palette) => [palette.chromeBg, tinted(palette.chromeBg, palette)],
+    keys: [
+      "sideBar.foreground",
+      "sideBarTitle.foreground",
+      "sideBarSectionHeader.foreground",
+      "list.deemphasizedForeground",
+      "search.resultsInfoForeground",
+      "statusBar.foreground",
+      "statusBar.noFolderForeground",
+      "titleBar.activeForeground",
+    ],
+  },
+  {
+    // Tabs, inputs, and floating widgets.
+    backgrounds: (palette) => [palette.editorBg, palette.overlayBg, palette.commandCenterBg],
+    keys: [
+      "tab.inactiveForeground",
+      "tab.unfocusedInactiveForeground",
+      "breadcrumb.foreground",
+      "commandCenter.foreground",
+      "dropdown.foreground",
+      "quickInput.foreground",
+      "pickerGroup.foreground",
+      "editorSuggestWidgetStatus.foreground",
+      "peekViewTitleDescription.foreground",
+      "input.placeholderForeground",
+      "inlineChatInput.placeholderForeground",
+      "agentsChatInput.placeholderForeground",
+    ],
+  },
+  {
+    // The panel and other raised surfaces. Descriptions appear on every background.
+    backgrounds: (palette) => [palette.surfaceBg, palette.editorBg, palette.chromeBg],
+    keys: [
+      "descriptionForeground",
+      "badge.foreground",
+      "panelTitle.inactiveForeground",
+      "notificationCenterHeader.foreground",
+      "peekViewResult.fileForeground",
+      "peekViewResult.lineForeground",
+      "radio.inactiveForeground",
+      "editorInlayHint.foreground",
+      "terminal.foreground",
+      "terminal.initialHintForeground",
+      // `terminal.ansiBlack` stays near the background, as terminal programs expect.
+      "terminal.ansiRed",
+      "terminal.ansiGreen",
+      "terminal.ansiYellow",
+      "terminal.ansiBlue",
+      "terminal.ansiMagenta",
+      "terminal.ansiCyan",
+      "terminal.ansiWhite",
+      "terminal.ansiBrightBlack",
+      "terminal.ansiBrightRed",
+      "terminal.ansiBrightGreen",
+      "terminal.ansiBrightYellow",
+      "terminal.ansiBrightBlue",
+      "terminal.ansiBrightMagenta",
+      "terminal.ansiBrightCyan",
+      "terminal.ansiBrightWhite",
+    ],
+  },
+];
+
+// Inlay hints drawn as a half-transparent color on a faint tint of it. They become opaque,
+// since no opacity-only change keeps them both muted and readable.
+const translucentHints: Readonly<Record<string, string>> = Object.freeze({
+  "editorInlayHint.parameterForeground": "editorInlayHint.parameterBackground",
+  "editorInlayHint.typeForeground": "editorInlayHint.typeBackground",
+});
+
 export function generateVscodeThemes(): void {
   fs.mkdirSync(path.join(packageRoot, "themes"), { recursive: true });
   for (const variant of variants) {
@@ -82,6 +184,20 @@ function buildWorkbenchColors(palette: ThemePalette): Record<string, string> {
     nextColors[colorKey] = mapColor(colorValue, palette);
   }
 
+  for (const { backgrounds, keys } of readableTextGroups) {
+    for (const key of keys) {
+      nextColors[key] = readableText(nextColors[key], palette, backgrounds);
+    }
+  }
+
+  for (const [key, backgroundKey] of Object.entries(translucentHints)) {
+    const hex = nextColors[key].slice(0, 7);
+    const tint = nextColors[backgroundKey].slice(0, 7);
+    nextColors[key] = readableText(mixHex(palette.editorBg, hex, 0.5), palette, (other) =>
+      codeBackgrounds(other).map((background) => mixHex(background, tint, 0.05)),
+    );
+  }
+
   return nextColors;
 }
 
@@ -93,7 +209,8 @@ function buildTokenColors(palette: ThemePalette): TokenColorRule[] {
 
     const settings: Record<string, string> = {};
     for (const [key, value] of Object.entries(rule.settings)) {
-      settings[key] = mapColor(value, palette);
+      const color = mapColor(value, palette);
+      settings[key] = key === "foreground" ? readableText(color, palette, codeBackgrounds) : color;
     }
     return { ...rule, settings };
   });

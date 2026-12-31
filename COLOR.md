@@ -105,7 +105,7 @@ Translucent colors are a role plus a fixed alpha suffix. Reuse these levels:
 | `26` | ~15% | Selection, find matches, scrollbar thumb |
 | `33` | 20% | Collaborator selection (Zed players) |
 | `59` | 35% | Active scrollbar thumb |
-| `7f` | 50% | Inlay hint text |
+| `7f` | 50% | Inlay hint text (made opaque in the output) |
 | `a5` | ~65% | Minimap and overview ruler markers |
 | `bf` | 75% | Drop target backgrounds |
 
@@ -131,6 +131,15 @@ Off-palette grays are a palette role plus a fixed per-channel offset, chosen so 
 | Tab text | `editorBg` + 185 (light: - 185) | `[225, 225, 225]` | Chrome background tab text |
 | Text | `editorBg` + 210 (light: - 210) | `[250, 250, 250]` | Chrome primary text |
 
+### Text contrast
+
+Palette values are starting points for text. VS Code and Zed raise text to WCAG AA (4.5:1) on every background it is drawn on, with `readableText` in `src/palettes/contrast.ts`. It mixes the color toward white (Paper: black) just far enough to pass, and a color shared by several dark variants is raised by the same amount in each.
+
+- **Raised:** syntax colors, line numbers, ghost text, inlay hints, muted labels, placeholders, and terminal colors.
+- **Not raised:** disabled and ignored text, inactive-window titles, and terminal black, which are dim on purpose; VS Code labels in the accent color, which accent settings replace; and icons, borders, and guides. Selections and find highlights are not checked.
+
+New text keys belong in `readableTextGroups` (`src/generators/vscode.ts`) or the text key lists in `src/generators/zed.ts`.
+
 ## Cross-target mappings
 
 Use these when building a new target so the same concept gets the same role everywhere.
@@ -141,7 +150,7 @@ VS Code and Zed both remap syntax colors per variant. Follow this table for new 
 
 Syntax colors stay the same across variants. Every dark variant uses Graphite's exact `error`, `warning`, `success`, `info`, and `purple` values. `keywordColor` is derived from `error` with a fixed gray, so it also matches across dark variants. Paper uses the same hues, darkened to keep about 4.6:1 contrast on its editor. Only `accent` (strings) and the neutral grays change per variant.
 
-Zed then raises any editor text below WCAG AA (4.5:1) on the editor or its active line: syntax colors, line numbers, edit predictions, and inline diagnostics. `ensureContrast` in `src/palettes/color.ts` mixes the color toward white (Paper: black) just far enough to pass. A color shared by several dark variants is raised by the same amount in each. VS Code keeps the palette values.
+These are starting values: VS Code and Zed then raise any that are hard to read (see [Text contrast](#text-contrast)).
 
 #### Code
 
@@ -181,7 +190,7 @@ Zed then raises any editor text below WCAG AA (4.5:1) on the editor or its activ
 
 #### Fixed syntax colors
 
-These VS Code token colors are not palette roles and stay identical in every variant:
+These VS Code token colors are not palette roles. Every variant starts from the same value, before [Text contrast](#text-contrast) applies:
 
 | Value | Scope |
 | --- | --- |
@@ -242,7 +251,7 @@ Bracket pair colors (VS Code) and Zed `accents` use the same order: `error`, `wa
 ## Target notes
 
 - **VS Code:** Workbench `colors` and `tokenColors` are both remapped.
-- **Zed:** The entire `style` object is remapped, including syntax and terminal colors, plus the derived grays above. Editor text is then raised to WCAG AA (see [Syntax](#syntax)).
+- **Zed:** The entire `style` object is remapped, including syntax and terminal colors, plus the derived grays above. Text is then raised to WCAG AA (see [Text contrast](#text-contrast)).
 - **Chrome:** Colors are `[r, g, b]` arrays. Frame, tabs, NTP header, and buttons use `overlayBg`; toolbar, omnibox, NTP background, and text use the derived grays above. Only `ntp_link` (`[50, 50, 250]`) is fixed across variants. Clay shifts the toolbar and omnibox 4 steps darker, and the frame and background tabs 9 steps darker so the active tab stands out (`shiftById`). Taglines live in `taglineById` in `src/generators/chrome.ts`.
 
 ## Adding a new target
