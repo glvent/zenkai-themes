@@ -27,6 +27,7 @@ export const clayVariant: ThemeVariantSource = {
     purple: "#948ae3",
     fgSecondary: "#c3c2b7",
     accent: "#6a9bcc",
+    findMatchBg: "#001f3d",
     fg: "#f0efec",
     error: "#fc618d",
     warning: "#fd9353",

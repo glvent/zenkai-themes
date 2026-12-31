@@ -53,6 +53,8 @@ export const nautilusVariant: ThemeVariantSource = {
 
     accent: "#5278a0",
 
+    findMatchBg: "#002954",
+
     purple: "#948ae3",
 
     fgSecondary: "#b9b8be",

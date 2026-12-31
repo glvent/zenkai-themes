@@ -45,6 +45,7 @@ const zedRoleByHex: Record<string, RoleEntry> = Object.freeze({
   "#8e8b93": { role: "fgSidebar" },
   "#948ae3": { role: "purple" },
   "#bab6c0": { role: "fgSecondary" },
+  "#382000": { role: "findMatchBg" },
   "#f0a84a": { role: "accent" },
   "#f7f1ff": { role: "fg" },
   "#fc618d": { role: "error" },

@@ -64,6 +64,7 @@ export const LEGACY_ACCENT_KEYS = Object.freeze([
 ]) as readonly string[];
 
 // Workbench keys that hold the bundled accent in every Zenkai theme (identical across variants).
+// Label keys may hold a version of it raised for contrast.
 // Opaque keys take the accent color directly.
 export const ACCENT_COLOR_KEYS = Object.freeze([
   "activityBar.dropBorder",

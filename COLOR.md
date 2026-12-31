@@ -71,14 +71,15 @@ Generators detect light palettes with `isLightPalette` in `src/palettes/color.ts
 | `fgMuted` | Secondary labels, icons, inactive tabs, breadcrumbs, punctuation | `#8b888f` | `#8b8b87` | `#8b8886` | `#8c8d92` | `#898781` | `#65625b` |
 | `fgSidebar` | Side bar text only | `#8e8b93` | `#8e8e8a` | `#8e8c89` | `#8e8f94` | `#a5a49a` | `#615e57` |
 | `fgSecondary` | Activity bar icons, widget text, active line number, selection tint, scrollbar thumb | `#bab6c0` | `#babab4` | `#bab8b4` | `#b9b8be` | `#c3c2b7` | `#46443f` |
-| `fg` | Primary text, cursor, and the neutral tint for hover, selection, and match highlights | `#f7f1ff` | `#f0f0ea` | `#eceae6` | `#d8dbe1` | `#f0efec` | `#2b2a27` |
+| `fg` | Primary text, cursor, and the neutral tint for hover, selection, and symbol highlights | `#f7f1ff` | `#f0f0ea` | `#eceae6` | `#d8dbe1` | `#f0efec` | `#2b2a27` |
 | `brightFg` | Strongest foreground: faint menubar selection tint, bright-white ANSI | `#ffffff` | `#ffffff` | `#ffffff` | `#ffffff` | `#f9f9f7` | `#141412` |
 
 ### Semantic and accent colors
 
 | Role | Meaning | Graphite | Classic | Espresso | Nautilus | Clay | Paper |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `accent` | Primary accent: active tab/panel text, list and quick-pick selection, find/focus highlights, light bulb, strings | `#f0a84a` | `#ddb860` | `#c89878` | `#5278a0` | `#6a9bcc` | `#8a5e10` |
+| `accent` | Primary accent: active tab/panel text, list and quick-pick selection, current-match border, focus highlights, light bulb, strings | `#f0a84a` | `#ddb860` | `#c89878` | `#5278a0` | `#6a9bcc` | `#8a5e10` |
+| `findMatchBg` | Find match fill, drawn at `cc`: a deep accent hue (Paper: pale yellow) no closer to the text than the active line | `#382000` | `#302200` | `#401a00` | `#002954` | `#001f3d` | `#fff5b3` |
 | `error` | Errors, deletions, badges, invalid code; base of `keywordColor` | `#fc618d` | `#fc618d` | `#fc618d` | `#fc618d` | `#fc618d` | `#b03c5e` |
 | `warning` | Warnings, conflicts, modified files, parameters | `#fd9353` | `#fd9353` | `#fd9353` | `#fd9353` | `#fd9353` | `#a15018` |
 | `success` | Success, additions, checkboxes and radios, test run actions, functions | `#7bd88f` | `#7bd88f` | `#7bd88f` | `#7bd88f` | `#7bd88f` | `#2b743f` |
@@ -102,7 +103,7 @@ Translucent colors are a role plus a fixed alpha suffix. Reuse these levels:
 | `00` | 0% | Hide a border or background (`#00000000`) |
 | `0c` | ~5% | `fg` hover/line highlight, faint row tints |
 | `19` | ~10% | Diff and status backgrounds (added, deleted, error, warning) |
-| `26` | ~15% | Selection, find matches, scrollbar thumb |
+| `26` | ~15% | Selection, scrollbar thumb |
 | `33` | 20% | Collaborator selection (Zed players) |
 | `59` | 35% | Active scrollbar thumb |
 | `7f` | 50% | Inlay hint text (made opaque in the output) |
@@ -135,8 +136,8 @@ Off-palette grays are a palette role plus a fixed per-channel offset, chosen so 
 
 Palette values are starting points for text. VS Code and Zed raise text to WCAG AA (4.5:1) on every background it is drawn on, with `readableText` in `src/palettes/contrast.ts`. It mixes the color toward white (Paper: black) just far enough to pass, and a color shared by several dark variants is raised by the same amount in each.
 
-- **Raised:** syntax colors, line numbers, ghost text, inlay hints, muted labels, placeholders, and terminal colors.
-- **Not raised:** disabled and ignored text, inactive-window titles, and terminal black, which are dim on purpose; VS Code labels in the accent color, which accent settings replace; and icons, borders, and guides. Selections and find highlights are not checked.
+- **Raised:** syntax colors, line numbers, ghost text, inlay hints, muted labels, accent labels, placeholders, and terminal colors. Text also stays at 4.5:1 on find matches, through `findMatchBg`.
+- **Not raised:** disabled and ignored text, inactive-window titles, and terminal black, which are dim on purpose; and icons, borders, and guides. An accent chosen in the VS Code settings is used exactly as picked. Text inside selections and symbol highlights is not checked.
 
 New text keys belong in `readableTextGroups` (`src/generators/vscode.ts`) or the text key lists in `src/generators/zed.ts`.
 

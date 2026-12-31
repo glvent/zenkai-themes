@@ -82,10 +82,49 @@ for (const variant of variants) {
       }
     }
 
+    // Accent labels sit on selected rows, a faint tint over each surface.
+    const row = colors["list.activeSelectionBackground"];
+    const rowOpacity = Number.parseInt(row.slice(7), 16) / 255;
+    for (const surface of ["sideBar", "editor", "quickInput", "menu", "panel"]) {
+      const background = mixHex(colors[`${surface}.background`], row.slice(0, 7), rowOpacity);
+      for (const key of [
+        "list.activeSelectionForeground",
+        "list.focusHighlightForeground",
+        "list.inactiveSelectionForeground",
+        "menu.selectionForeground",
+        "panelTitle.activeForeground",
+        "quickInputList.focusForeground",
+        "tab.activeForeground",
+      ]) {
+        check(key, colors[key], background);
+      }
+    }
+    check(
+      "editorSuggestWidget.focusHighlightForeground",
+      colors["editorSuggestWidget.focusHighlightForeground"],
+      colors["editorSuggestWidget.selectedBackground"],
+    );
+
+    // Code under a find match, on any line, also when the current match is selected.
+    const over = (key: string, background: string) =>
+      mixHex(background, colors[key].slice(0, 7), Number.parseInt(colors[key].slice(7), 16) / 255);
+    const lines = [editor, over("editor.lineHighlightBackground", editor)];
+    for (const matchKey of ["editor.findMatchBackground", "editor.findMatchHighlightBackground"]) {
+      for (const line of lines) {
+        const match = over(matchKey, line);
+        for (const background of [match, over("editor.inactiveSelectionBackground", match)]) {
+          for (const { scope, settings } of tokenColors) {
+            if (settings?.foreground) check(String(scope), settings.foreground, background);
+          }
+        }
+      }
+    }
+
     // Black is a background color in terminals, not text.
     for (const key of Object.keys(colors)) {
       if (/^terminal\.(ansi(?!Black)|foreground|initialHint)/.test(key)) {
         check(key, colors[key], colors["terminal.background"]);
+        check(key, colors[key], over("terminal.findMatchBackground", colors["terminal.background"]));
       }
     }
   });

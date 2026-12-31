@@ -27,6 +27,7 @@ export const classicVariant: ThemeVariantSource = {
     purple: "#948ae3",
     fgSecondary: "#babab4",
     accent: "#ddb860",
+    findMatchBg: "#302200",
     fg: "#f0f0ea",
     error: "#fc618d",
     warning: "#fd9353",

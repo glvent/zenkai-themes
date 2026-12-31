@@ -147,6 +147,22 @@ test("accent preset recolors accent keys on the matching theme only", () => {
 });
 
 test("accent keys cover every bundled accent value in every theme", () => {
+  // Labels may be raised above the accent for contrast; contrast.test.ts checks them.
+  const labels = new Set([
+    "chat.editedFileForeground",
+    "chat.slashCommandForeground",
+    "editorSuggestWidget.focusHighlightForeground",
+    "list.activeSelectionForeground",
+    "list.activeSelectionIconForeground",
+    "list.focusHighlightForeground",
+    "list.inactiveSelectionForeground",
+    "list.inactiveSelectionIconForeground",
+    "menu.selectionForeground",
+    "panelTitle.activeForeground",
+    "quickInputList.focusForeground",
+    "quickInputList.focusIconForeground",
+    "tab.activeForeground",
+  ]);
   // These keys share the accent value but mean "yellow" or "string", so a preset leaves them alone.
   const semantic = [
     "charts.yellow",
@@ -191,7 +207,9 @@ test("accent keys cover every bundled accent value in every theme", () => {
       [],
       name
     );
-    for (const key of ACCENT_COLOR_KEYS) assert.equal(colors[key], accents[name], `${name} ${key}`);
+    for (const key of ACCENT_COLOR_KEYS) {
+      if (!labels.has(key)) assert.equal(colors[key], accents[name], `${name} ${key}`);
+    }
     for (const key of ACCENT_ALPHA_KEYS)
       assert.ok(colors[key].startsWith(accents[name]), `${name} ${key}`);
   }

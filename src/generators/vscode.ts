@@ -40,6 +40,7 @@ const graphiteRoleByHex: Record<string, keyof ThemePalette> = Object.freeze({
   "#8e8b93": "fgSidebar",
   "#948ae3": "purple",
   "#bab6c0": "fgSecondary",
+  "#382000": "findMatchBg",
   "#f0a84a": "accent",
   "#f7f1ff": "fg",
   "#fc618d": "error",
@@ -55,8 +56,8 @@ const derivedByHex: Record<string, (palette: ThemePalette) => string> = Object.f
 });
 
 // Workbench text raised to WCAG AA, grouped by the backgrounds it is drawn on. Disabled,
-// ignored, and inactive-window text stays dim on purpose, and accent-colored labels keep the
-// exact accent because the extension's accent settings replace them.
+// ignored, and inactive-window text stays dim on purpose. The extension's accent settings
+// replace accent-colored labels with the exact color the user picks.
 const readableTextGroups: ReadonlyArray<{
   backgrounds: (palette: ThemePalette) => string[];
   keys: readonly string[];
@@ -145,6 +146,37 @@ const readableTextGroups: ReadonlyArray<{
       "terminal.ansiBrightCyan",
       "terminal.ansiBrightWhite",
     ],
+  },
+  {
+    // Accent-colored labels, and the icons beside them, on selected rows of any surface.
+    backgrounds: (palette) =>
+      [palette.chromeBg, palette.editorBg, palette.overlayBg, palette.surfaceBg].map((bg) =>
+        tinted(bg, palette),
+      ),
+    keys: [
+      "chat.editedFileForeground",
+      "debugTokenExpression.string",
+      "list.activeSelectionForeground",
+      "list.activeSelectionIconForeground",
+      "list.focusHighlightForeground",
+      "list.inactiveSelectionForeground",
+      "list.inactiveSelectionIconForeground",
+      "menu.selectionForeground",
+      "panelTitle.activeForeground",
+      "quickInputList.focusForeground",
+      "quickInputList.focusIconForeground",
+      "tab.activeForeground",
+    ],
+  },
+  {
+    // The selected suggestion has a stronger fill than other rows.
+    backgrounds: (palette) => [palette.interactionBg],
+    keys: ["editorSuggestWidget.focusHighlightForeground"],
+  },
+  {
+    // Slash commands sit on a 15% accent tint.
+    backgrounds: (palette) => [mixHex(palette.surfaceBg, palette.accent, 0.15)],
+    keys: ["chat.slashCommandForeground"],
   },
 ];
 

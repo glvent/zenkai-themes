@@ -48,6 +48,22 @@ for (const variant of variants) {
       }
     }
 
+    // Syntax under a search match. Zed selects the current match, at half opacity while the
+    // search bar has focus.
+    const match = style["search.match_background"];
+    const matchOpacity = Number.parseInt(match.slice(7), 16) / 255;
+    const { selection } = (style.players as unknown as { selection: string }[])[0];
+    const selectionOpacity = Number.parseInt(selection.slice(7), 16) / 255 / 2;
+    for (const background of backgrounds) {
+      const plain = mixHex(background, match.slice(0, 7), matchOpacity);
+      for (const under of [plain, mixHex(plain, selection.slice(0, 7), selectionOpacity)]) {
+        for (const [name, { color }] of Object.entries(style.syntax)) {
+          const ratio = contrastRatio(color, under);
+          assert.ok(ratio >= 4.5, `${name} ${color} is ${ratio.toFixed(2)}:1 on match ${under}`);
+        }
+      }
+    }
+
     // Zed draws inline diagnostics on a 5% tint of their own color.
     for (const key of ["error", "warning", "info", "hint"]) {
       for (const background of backgrounds) {

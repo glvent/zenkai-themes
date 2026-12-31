@@ -27,6 +27,7 @@ export const espressoVariant: ThemeVariantSource = {
     purple: "#948ae3",
     fgSecondary: "#bab8b4",
     accent: "#c89878",
+    findMatchBg: "#401a00",
     fg: "#eceae6",
     error: "#fc618d",
     warning: "#fd9353",

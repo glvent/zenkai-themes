@@ -53,7 +53,7 @@
         "tab_bar.background": "#292a2d",
         "tab.inactive_background": "#292a2d",
         "tab.active_background": "#292a2d",
-        "search.match_background": "#d8dbe126",
+        "search.match_background": "#002954cc",
         "panel.background": "#1c1c1f",
         "panel.focused_border": "#57575d",
         "panel.indent_guide": "#38393c",

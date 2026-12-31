@@ -25,6 +25,7 @@ export const graphiteVariant: ThemeVariantSource = {
     purple: "#948ae3",
     fgSecondary: "#bab6c0",
     accent: "#f0a84a",
+    findMatchBg: "#382000",
     fg: "#f7f1ff",
     error: "#fc618d",
     warning: "#fd9353",

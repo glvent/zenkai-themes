@@ -9,8 +9,9 @@ import clayTheme from "../themes/zenkai-clay.json";
 import graphiteTheme from "../themes/zenkai-graphite.json";
 import nautilusTheme from "../themes/zenkai-nautilus.json";
 import paperTheme from "../themes/zenkai-paper.json";
-import { commentGray, keywordColor } from "../../../src/palettes/color";
-import { codeBackgrounds, readableText } from "../../../src/palettes/contrast";
+import { commentGray, ensureContrast, keywordColor } from "../../../src/palettes/color";
+import { codeBackgrounds, readableText, tinted } from "../../../src/palettes/contrast";
+import type { ThemePalette } from "../../../src/palettes/types";
 import classicVariant from "../../../src/palettes/variants/classic";
 import espressoVariant from "../../../src/palettes/variants/espresso";
 import clayVariant from "../../../src/palettes/variants/clay";
@@ -75,12 +76,13 @@ test("bundled themes keep the managed keys required by customization", () => {
   }
 });
 
+// Selected rows on every surface that holds accent-colored labels.
+const accentRows = (palette: ThemePalette) =>
+  [palette.chromeBg, palette.editorBg, palette.overlayBg, palette.surfaceBg].map((bg) => tinted(bg, palette));
+
 test("UI accents spread across palette roles by group", () => {
   const keysByRole = {
     accent: [
-      "tab.activeForeground",
-      "panelTitle.activeForeground",
-      "list.activeSelectionForeground",
       "editor.findMatchBorder",
       "editorLightBulb.foreground",
     ],
@@ -93,6 +95,11 @@ test("UI accents spread across palette roles by group", () => {
 
   for (const [themeName, theme, variant] of bundledThemes) {
     const colors = theme.colors as Record<string, string>;
+    const accentLabel = ensureContrast(variant.palette.accent, accentRows(variant.palette), 4.5);
+
+    for (const key of ["tab.activeForeground", "panelTitle.activeForeground", "list.activeSelectionForeground"]) {
+      assert.equal(colors[key], accentLabel, `${themeName} ${key} should use the readable accent`);
+    }
 
     for (const [role, keys] of Object.entries(keysByRole)) {
       for (const key of keys) {

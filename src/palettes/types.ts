@@ -20,6 +20,7 @@ export type ThemePalette = {
   purple: string;
   fgSecondary: string;
   accent: string;
+  findMatchBg: string;
   fg: string;
   error: string;
   warning: string;

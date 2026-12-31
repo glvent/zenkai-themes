@@ -28,6 +28,7 @@ export const paperVariant: ThemeVariantSource = {
     purple: "#6657b6",
     fgSecondary: "#46443f",
     accent: "#8a5e10",
+    findMatchBg: "#fff5b3",
     fg: "#2b2a27",
     error: "#b03c5e",
     warning: "#a15018",
