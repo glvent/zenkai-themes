@@ -34,6 +34,20 @@ export function mixHex(from: string, to: string, amount: number): string {
   );
 }
 
+// Move a color toward white (on dark backgrounds) or black (on light ones) in 1% steps until
+// it reaches the target contrast on every background. Colors that already pass are unchanged.
+export function ensureContrast(hex: string, backgrounds: readonly string[], target: number): string {
+  const toward = backgrounds.every((background) => luminance(background) > 127) ? "#000000" : "#ffffff";
+
+  for (let step = 0; step < 100; step += 1) {
+    const candidate = mixHex(hex, toward, step / 100);
+    if (backgrounds.every((background) => contrastRatio(candidate, background) >= target)) {
+      return candidate;
+    }
+  }
+  return toward;
+}
+
 // Shift every channel by a fixed amount, clamped to the byte range.
 export function offsetHex(hex: string, delta: number): string {
   return rgbToHex(offsetRgb(hexToRgb(hex), delta));
@@ -55,6 +69,20 @@ export function hexToRgb(hex: string): Rgb {
     Number.parseInt(value.slice(2, 4), 16),
     Number.parseInt(value.slice(4, 6), 16),
   ];
+}
+
+// WCAG 2 contrast ratio between two opaque colors, from 1 (identical) to 21 (black on white).
+export function contrastRatio(a: string, b: string): number {
+  const [lighter, darker] = [relativeLuminance(a), relativeLuminance(b)].sort((x, y) => y - x);
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
+function relativeLuminance(hex: string): number {
+  const [r, g, b] = hexToRgb(hex).map((channel) => {
+    const c = channel / 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
 function luminance(hex: string): number {

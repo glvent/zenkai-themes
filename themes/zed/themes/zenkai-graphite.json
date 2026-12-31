@@ -72,7 +72,7 @@
         "editor.subheader.background": "#282828",
         "editor.active_line.background": "#f7f1ff0c",
         "editor.highlighted_line.background": "#39383a",
-        "editor.line_number": "#555356",
+        "editor.line_number": "#9b9a9b",
         "editor.active_line_number": "#bab6c0",
         "editor.invisible": "#555356",
         "editor.wrap_guide": "#555356",
@@ -127,7 +127,7 @@
         "renamed": "#5ad4e6",
         "renamed.background": "#5ad4e619",
         "renamed.border": "#5ad4e6",
-        "error": "#fc618d",
+        "error": "#fc749b",
         "error.background": "#fc618d19",
         "error.border": "#fc618d",
         "warning": "#fd9353",
@@ -136,16 +136,16 @@
         "info": "#5ad4e6",
         "info.background": "#f0a84a1f",
         "info.border": "#323232",
-        "hint": "#948ae3",
+        "hint": "#a198e6",
         "hint.background": "#948ae319",
         "hint.border": "#948ae3",
         "success": "#7bd88f",
         "success.background": "#7bd88f19",
         "success.border": "#7bd88f",
-        "unreachable": "#69676c",
+        "unreachable": "#9b999d",
         "unreachable.background": "#69676c19",
         "unreachable.border": "#69676c",
-        "predictive": "#6c6a6f",
+        "predictive": "#9b9a9d",
         "predictive.background": "#6c6a6f19",
         "predictive.border": "#6c6a6f",
         "hidden": "#8b888f",
@@ -182,18 +182,18 @@
             "font_style": "italic"
           },
           "boolean": {
-            "color": "#948ae3"
+            "color": "#9a91e5"
           },
           "comment": {
-            "color": "#69676c",
+            "color": "#9b999d",
             "font_style": "italic"
           },
           "comment.doc": {
-            "color": "#69676c",
+            "color": "#9b999d",
             "font_style": "italic"
           },
           "constant": {
-            "color": "#948ae3"
+            "color": "#9a91e5"
           },
           "constructor": {
             "color": "#5ad4e6"
@@ -222,16 +222,16 @@
             "color": "#5ad4e6"
           },
           "hint": {
-            "color": "#948ae3"
+            "color": "#9a91e5"
           },
           "keyword": {
-            "color": "#d96d8c"
+            "color": "#de7f9a"
           },
           "label": {
-            "color": "#948ae3"
+            "color": "#9a91e5"
           },
           "link_text": {
-            "color": "#fc618d"
+            "color": "#fc6792"
           },
           "link_uri": {
             "color": "#7bd88f"
@@ -240,10 +240,10 @@
             "color": "#5ad4e6"
           },
           "number": {
-            "color": "#948ae3"
+            "color": "#9a91e5"
           },
           "operator": {
-            "color": "#d96d8c"
+            "color": "#de7f9a"
           },
           "preproc": {
             "color": "#5ad4e6"
@@ -255,22 +255,22 @@
             "color": "#f7f1ff"
           },
           "punctuation": {
-            "color": "#8b888f"
+            "color": "#9b999f"
           },
           "punctuation.bracket": {
-            "color": "#8b888f"
+            "color": "#9b999f"
           },
           "punctuation.delimiter": {
-            "color": "#8b888f"
+            "color": "#9b999f"
           },
           "punctuation.list_marker": {
             "color": "#fd9353"
           },
           "punctuation.markup": {
-            "color": "#fc618d"
+            "color": "#fc6792"
           },
           "punctuation.special": {
-            "color": "#d96d8c"
+            "color": "#de7f9a"
           },
           "selector": {
             "color": "#7bd88f"
@@ -283,7 +283,7 @@
             "color": "#f0a84a"
           },
           "string.escape": {
-            "color": "#948ae3"
+            "color": "#9a91e5"
           },
           "string.regex": {
             "color": "#f0a84a"
@@ -295,7 +295,7 @@
             "color": "#fd9353"
           },
           "tag": {
-            "color": "#d96d8c"
+            "color": "#de7f9a"
           },
           "text.literal": {
             "color": "#fd9353"

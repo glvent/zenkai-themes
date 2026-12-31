@@ -141,6 +141,8 @@ VS Code and Zed both remap syntax colors per variant. Follow this table for new 
 
 Syntax colors stay the same across variants. Every dark variant uses Graphite's exact `error`, `warning`, `success`, `info`, and `purple` values. `keywordColor` is derived from `error` with a fixed gray, so it also matches across dark variants. Paper uses the same hues, darkened to keep about 4.6:1 contrast on its editor. Only `accent` (strings) and the neutral grays change per variant.
 
+Zed then raises any editor text below WCAG AA (4.5:1) on the editor or its active line: syntax colors, line numbers, edit predictions, and inline diagnostics. `ensureContrast` in `src/palettes/color.ts` mixes the color toward white (Paper: black) just far enough to pass. A color shared by several dark variants is raised by the same amount in each. VS Code keeps the palette values.
+
 #### Code
 
 | Role | Syntax categories |
@@ -240,7 +242,7 @@ Bracket pair colors (VS Code) and Zed `accents` use the same order: `error`, `wa
 ## Target notes
 
 - **VS Code:** Workbench `colors` and `tokenColors` are both remapped.
-- **Zed:** The entire `style` object is remapped, including syntax and terminal colors, plus the derived grays above.
+- **Zed:** The entire `style` object is remapped, including syntax and terminal colors, plus the derived grays above. Editor text is then raised to WCAG AA (see [Syntax](#syntax)).
 - **Chrome:** Colors are `[r, g, b]` arrays. Frame, tabs, NTP header, and buttons use `overlayBg`; toolbar, omnibox, NTP background, and text use the derived grays above. Only `ntp_link` (`[50, 50, 250]`) is fixed across variants. Clay shifts the toolbar and omnibox 4 steps darker, and the frame and background tabs 9 steps darker so the active tab stands out (`shiftById`). Taglines live in `taglineById` in `src/generators/chrome.ts`.
 
 ## Adding a new target
